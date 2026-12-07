@@ -196,11 +196,6 @@ button {
   align-items: center;
   justify-content: center;
   padding: 1.25rem 2rem;
-  /* background-color: var(--bg-card); */
-  /* border: 1px solid var(--border-subtle); */
-  /* border-radius: var(--radius-md); */
-  /* margin-bottom: 2.25rem; */
-  /* box-shadow: var(--shadow-sm); */
 }
 
 .hero-brand-logo {
@@ -208,7 +203,6 @@ button {
   width: 100%;
   height: auto;
   display: block;
-  /* align-items: right; */
 }
 
 .brand-title {
@@ -290,7 +284,7 @@ button {
 
 .hero-eyebrow {
   display: inline-flex;
-  align-items: bottom;
+  align-items: center;
   gap: 0.6rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -336,6 +330,7 @@ button {
 
 .metric-item {
   display: flex;
+  align-items: center;
   flex-direction: column;
 }
 
