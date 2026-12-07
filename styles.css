@@ -196,11 +196,11 @@ button {
   align-items: center;
   justify-content: center;
   padding: 1.25rem 2rem;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  margin-bottom: 2.25rem;
-  box-shadow: var(--shadow-sm);
+  /* background-color: var(--bg-card); */
+  /* border: 1px solid var(--border-subtle); */
+  /* border-radius: var(--radius-md); */
+  /* margin-bottom: 2.25rem; */
+  /* box-shadow: var(--shadow-sm); */
 }
 
 .hero-brand-logo {
@@ -208,6 +208,7 @@ button {
   width: 100%;
   height: auto;
   display: block;
+  /* align-items: right; */
 }
 
 .brand-title {
@@ -289,7 +290,7 @@ button {
 
 .hero-eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: bottom;
   gap: 0.6rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -433,9 +434,15 @@ button {
 }
 
 .product-card:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-card-hover);
-  box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    background-color: #1a1a1a;
+    border-color: #333333;
+}
+
+[data-theme = "light"] .product-card:hover{
+     transform: translateY(-2px);
+    background-color: #F8F9FA;
+    border-color: #333333;
 }
 
 .card-badge-row {
@@ -543,6 +550,11 @@ button {
   border-radius: var(--radius-sm);
   color: var(--text-primary);
 }
+.chip:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
 
 .card-actions {
   margin-top: auto;
@@ -568,6 +580,15 @@ button {
 .btn-formal:hover {
   opacity: 0.9;
   box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+    background: #fff;
+    box-shadow: 0 12px 30px #2563eb1f;
+}
+
+[data-theme = "light"] .btn-formal:hover {
+  background-color: var(--accent-contrast);
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
 }
 
 .btn-secondary {
@@ -578,6 +599,7 @@ button {
   padding: 0.65rem 1.25rem;
   font-size: 0.85rem;
   font-weight: 600;
+  /* font-color: var(--text-primary); */
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
@@ -587,7 +609,17 @@ button {
 
 .btn-secondary:hover {
   background-color: var(--bg-tertiary);
-  border-color: var(--border-strong);
+  /* border-color: var(--border-strong); */
+  background-color: #000;
+      transform: translateY(-2px);
+    /* background: black; */
+    box-shadow: 0 12px 30px #2563eb1f;
+
+}
+[data-theme = "light"] .btn-secondary:hover {
+  background-color:#fff ;
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
 }
 
 /* ==========================================================================
@@ -943,6 +975,15 @@ button {
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
+}
+.footer-live-badge:hover {
+  /* animation: pulse 1.5s infinite; */
+  color: var(--accent-ink);
+  font-weight: bolder;
+}
+[data-theme="light"] .footer-live-badge:hover {
+  color: black;
+  font-weight: bolder;
 }
 
 .pulse-dot {
