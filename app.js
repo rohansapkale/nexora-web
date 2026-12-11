@@ -11,8 +11,6 @@
   // 1. Theme Switcher (Dark / Light)
   const STORAGE_KEY = 'nexora_meditrack_theme';
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const themeToggleText = document.getElementById('theme-toggle-text');
-  const themeToggleIcon = document.getElementById('theme-toggle-icon');
 
   function getPreferredTheme() {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -26,12 +24,10 @@
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem(STORAGE_KEY, theme);
 
-    if (theme === 'dark') {
-      if (themeToggleText) themeToggleText.textContent = 'Light Mode';
-      if (themeToggleIcon) themeToggleIcon.textContent = '○';
-    } else {
-      if (themeToggleText) themeToggleText.textContent = 'Dark Mode';
-      if (themeToggleIcon) themeToggleIcon.textContent = '●';
+    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    if (themeToggleBtn) {
+      themeToggleBtn.setAttribute('aria-label', label);
+      themeToggleBtn.setAttribute('title', label);
     }
   }
 
@@ -52,6 +48,96 @@
       applyTheme(e.matches ? 'dark' : 'light');
     }
   });
+
+  // 1b. Hero Title Typewriter Animation
+  function initHeroTypewriter() {
+    const heroTitle = document.getElementById('hero-title');
+    if (!heroTitle) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotionQuery.matches) return;
+
+    const sourceLines = Array.from(heroTitle.querySelectorAll('.hero-title-line'));
+    const linesText = sourceLines.map((el) => el.textContent.trim()).filter(Boolean);
+    if (linesText.length === 0) return;
+
+    // Reserve exact multi-line dimensions so typing causes zero layout shift
+    const sizer = document.createElement('span');
+    sizer.className = 'hero-title-sizer';
+    sizer.setAttribute('aria-hidden', 'true');
+    sourceLines.forEach((line) => sizer.appendChild(line));
+
+    const typed = document.createElement('span');
+    typed.className = 'hero-title-typed';
+    typed.setAttribute('aria-hidden', 'true');
+
+    const typedLineEls = linesText.map(() => {
+      const span = document.createElement('span');
+      span.className = 'hero-title-line';
+      typed.appendChild(span);
+      return span;
+    });
+
+    const textNodes = typedLineEls.map((span) => {
+      const node = document.createTextNode('');
+      span.appendChild(node);
+      return node;
+    });
+
+    const caret = document.createElement('span');
+    caret.className = 'typewriter-caret is-typing';
+    caret.setAttribute('aria-hidden', 'true');
+
+    heroTitle.replaceChildren(sizer, typed);
+
+    let lineIdx = 0;
+    let charIdx = 0;
+    let timerId = null;
+
+    function finishImmediately() {
+      if (timerId !== null) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+      linesText.forEach((text, i) => {
+        textNodes[i].textContent = text;
+      });
+      caret.remove();
+    }
+
+    function step() {
+      if (reducedMotionQuery.matches) {
+        finishImmediately();
+        return;
+      }
+
+      const currentLine = linesText[lineIdx];
+      if (charIdx === 0) {
+        typedLineEls[lineIdx].appendChild(caret);
+      }
+
+      if (charIdx < currentLine.length) {
+        charIdx += 1;
+        textNodes[lineIdx].textContent = currentLine.slice(0, charIdx);
+        timerId = window.setTimeout(step, 42);
+      } else if (lineIdx < linesText.length - 1) {
+        lineIdx += 1;
+        charIdx = 0;
+        timerId = window.setTimeout(step, 220);
+      } else {
+        caret.classList.remove('is-typing');
+        caret.classList.add('is-complete');
+      }
+    }
+
+    reducedMotionQuery.addEventListener('change', (e) => {
+      if (e.matches) finishImmediately();
+    });
+
+    step();
+  }
+
+  initHeroTypewriter();
 
   // 2. Filter Tabs (All / Web / Mob / Architecture)
   const filterButtons = document.querySelectorAll('[data-filter]');

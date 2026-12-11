@@ -29,11 +29,12 @@
 
       <nav class="header-nav">
         <a href="#products" class="nav-link">Products</a>
-        <a href="#architecture" class="nav-link">Architecture</a>
         <a href="#matrix" class="nav-link">Tech Exposure</a>
-        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle display theme">
-          <span id="theme-toggle-icon" class="theme-toggle-icon">●</span>
-          <span id="theme-toggle-text">Dark Mode</span>
+        <a href="#about" class="nav-link">About</a>
+
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <img src="assets/night-mode.png" alt="" class="theme-toggle-icon theme-icon-dark" width="18" height="18" />
+          <img src="assets/night-mode (1).png" alt="" class="theme-toggle-icon theme-icon-light" width="18" height="18" />
         </button>
       </nav>
     </div>
@@ -43,24 +44,28 @@
   <section class="hero-section">
     
     <div class="hero-inner">
-      <div class="hero-brand-card">
-        <img src="assets/nexora-brand-light-theme.png" alt="Nexora — Connect • Build • Automate" class="hero-brand-logo theme-logo-light" />
-        <img src="assets/nexora-brand-dark-theme.png" alt="Nexora — Connect • Build • Automate" class="hero-brand-logo theme-logo-dark" />
-      </div>
+      <div class="hero-main">
+        <div class="hero-brand-card">
+          <img src="assets/nexora-brand-light-theme.png" alt="Nexora — Connect • Build • Automate" class="hero-brand-logo theme-logo-light" />
+          <img src="assets/nexora-brand-dark-theme.png" alt="Nexora — Connect • Build • Automate" class="hero-brand-logo theme-logo-dark" />
+        </div>
 
-      <div class="hero-eyebrow">
-        <span class="status-dot"></span>
-        Nexora Engineering • Pharmaceutical Cloud & Field Automation
+        <!-- <div class="hero-eyebrow">
+          <span class="status-dot"></span>
+          Nexora Engineering • Pharmaceutical Cloud & Field Automation
+        </div> -->
+        <div class="hero-intro">
+          <h1 class="hero-title" id="hero-title" aria-label="Architected for Scale. Engineered for the Field.">
+            <span class="hero-title-line">Architected for Scale.</span>
+            <span class="hero-title-line">Engineered for the Field.</span>
+          </h1>
+          <p class="hero-lead">
+            A deep technical examination of <strong>MediTrack Web</strong> (HQ Admin & Reconciliation Portal) 
+            and <strong>MediTrack Mob</strong> (Field Force Automation Suite) — designed with high-density Angular 20, 
+            Ionic 8, Capacitor native runtimes, NGXS state choreography, and unified ASP.NET Core Clean Architecture.
+          </p>
+        </div>
       </div>
-      
-      <h1 class="hero-title">
-        Architected for Scale.<br />Engineered for the Field.
-      </h1>
-      <p class="hero-lead">
-        A deep technical examination of <strong>MediTrack Web</strong> (HQ Admin & Reconciliation Portal) 
-        and <strong>MediTrack Mob</strong> (Field Force Automation Suite) — designed with high-density Angular 20, 
-        Ionic 8, Capacitor native runtimes, NGXS state choreography, and unified ASP.NET Core Clean Architecture.
-      </p>
 
       <div class="hero-metrics-grid">
         <div class="metric-item">
@@ -224,78 +229,6 @@
     </div>
   </main>
 
-  <!-- Unified System Architecture Section -->
-  <section class="architecture-section" id="architecture" data-category="shared">
-    <div class="architecture-inner">
-      <div class="section-eyebrow">End-to-End System Topology</div>
-      <h2 class="section-title">The Unified Architectural Pipeline</h2>
-      <p class="section-lead">
-        MediTrack Web and MediTrack Mob share a synchronized backend foundation. Communication is orchestrated via strongly-typed 
-        RESTful API proxies, zero-drift DTOs, and cloud-native containerized hosting.
-      </p>
-
-      <!-- Architecture Diagram Visualizer -->
-      <div class="diagram-canvas">
-        <div class="pipeline-flow">
-          
-          <!-- Node 1: Web -->
-          <div class="diagram-node">
-            <div class="node-header">
-              <span class="node-type">Frontend Client</span>
-              <span class="platform-pill">Web</span>
-            </div>
-            <div class="node-title">MediTrack Web</div>
-            <div class="node-meta">Angular 20 • NGXS<br />Admin Portal on Render</div>
-          </div>
-
-          <!-- Arrow 1 -->
-          <div class="pipeline-arrow">
-            <span>HTTPS</span>
-            <div class="arrow-line"></div>
-            <span>JSON DTOs</span>
-          </div>
-
-          <!-- Node 2: Core API -->
-          <div class="diagram-node">
-            <div class="node-header">
-              <span class="node-type">Microservice Host</span>
-              <span class="platform-pill">.NET 8</span>
-            </div>
-            <div class="node-title">MediTrack API Gateway</div>
-            <div class="node-meta">ASP.NET Core • ABP Framework<br />OAuth2 JWT • NSwag Contracts</div>
-          </div>
-
-          <!-- Arrow 2 -->
-          <div class="pipeline-arrow">
-            <span>TCP / SSL</span>
-            <div class="arrow-line"></div>
-            <span>EF Core</span>
-          </div>
-
-          <!-- Node 3: Database & Cloud -->-+
-          <div class="diagram-node">
-            <div class="node-header">
-              <span class="node-type">Persistence Layer</span>
-              <span class="platform-pill">Cloud DB</span>
-            </div>
-            <div class="node-title">Supabase PostgreSQL</div>
-            <div class="node-meta">PostgreSQL 15 Pooler<br />ACID Relational Storage</div>
-          </div>
-
-        </div>
-
-        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-          <div style="font-size: 0.85rem; color: var(--text-secondary);">
-            <strong>Mobile Field Linkage:</strong> MediTrack Mob interfaces directly with the central API via authenticated JWT Bearer streams and local Capacitor storage cache.
-          </div>
-          <button class="btn-secondary" data-tech-modal="cloud-architecture">
-            Inspect Cloud Architecture Specs →
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Technical Exposure & Engineering Matrix -->
   <section class="matrix-section" id="matrix">
     <div class="section-eyebrow">Engineering Matrix</div>
@@ -389,6 +322,17 @@
       </div>
     </div>
   </div>
+
+  <!-- about-section -->
+  <section class="site-footer" id="about">
+    <div class="about-inner">
+      <h2 class="section-title">About Us</h2>
+      <p class="about-description">
+        Nexora is a technology solutions provider specializing in pharmaceutical cloud and field automation. 
+        Our mission is to empower organizations with scalable, efficient, and user-friendly software that streamlines operations, enhances productivity, and ensures compliance. With a focus on innovation and quality, we deliver cutting-edge solutions that meet the evolving needs of the healthcare industry.
+      </p>
+    </div>
+  </section>
 
   <!-- Site Footer -->
   <footer class="site-footer">
