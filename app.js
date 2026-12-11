@@ -161,6 +161,33 @@
     });
   });
 
+  // 2b. Product Card 180-Degree Flip Controls (keyboard & touch accessibility)
+  document.querySelectorAll('.product-card').forEach((card) => {
+    const frontBtn = card.querySelector('.product-card-front .card-flip-btn');
+    const backBtn = card.querySelector('.product-card-back .card-flip-btn-back');
+
+    function setFlipped(flipped) {
+      card.classList.toggle('is-flipped', flipped);
+      if (frontBtn) {
+        frontBtn.setAttribute('aria-expanded', String(flipped));
+      }
+    }
+
+    if (frontBtn) {
+      frontBtn.addEventListener('click', () => {
+        setFlipped(true);
+        if (backBtn) backBtn.focus();
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        setFlipped(false);
+        if (frontBtn) frontBtn.focus();
+      });
+    }
+  });
+
   // 3. Technical Modal Breakdown Data
   const TECHNICAL_MODALS = {
     'web-compilation': {

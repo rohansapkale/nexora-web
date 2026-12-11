@@ -108,121 +108,163 @@
 
       <!-- Product 1: MediTrack Web -->
       <article class="product-card" data-category="web">
-        <div class="card-badge-row">
-          <span class="platform-pill">Web Platform</span>
-          <span class="version-tag">Angular v20 • TypeScript</span>
-        </div>
+        <div class="product-card-inner">
+          <div class="product-card-face product-card-front">
+            <div class="card-badge-row">
+              <span class="platform-pill">Web Platform</span>
+              <span class="version-tag">Angular v20 • TypeScript</span>
+            </div>
 
-        <div style="margin-bottom: 1rem;">
-          <img src="assets/meditrack-logo-mark.png" alt="MediTrack Web Brand" style="height: 36px; width: auto; object-fit: contain; filter: grayscale(100%) contrast(120%); opacity: 0.85;" />
-        </div>
+            <div class="product-brand-mark">
+              <img src="assets/meditrack-logo-mark.png" alt="MediTrack Web Brand" class="product-brand-img" />
+            </div>
 
-        <h2 class="product-title">MediTrack Web</h2>
-        <div class="product-role-tag">Enterprise HQ Workspace, Reconciliations & Auditing</div>
-        
-        <p class="product-description">
-          The centralized administrative command center for pharmaceutical operations. Coordinates complex relationships 
-          between doctors, chemists, stockists, and headquarters teams with sub-second data loading and auditable workflows.
-        </p>
+            <h2 class="product-title">MediTrack Web</h2>
+            <div class="product-role-tag">Enterprise HQ Workspace, Reconciliations & Auditing</div>
+            
+            <p class="product-description">
+              The centralized administrative command center for pharmaceutical operations. Coordinates complex relationships 
+              between doctors, chemists, stockists, and headquarters teams with sub-second data loading and auditable workflows.
+            </p>
 
-        <div class="tech-chips-label">Primary Technology Stack</div>
-        <div class="tech-chips">
-          <span class="chip">Angular 20</span>
-          <span class="chip">TypeScript</span>
-          <span class="chip">NGXS Store</span>
-          <span class="chip">RxJS Reactive</span>
-          <span class="chip">Bootstrap 5</span>
-          <span class="chip">Angular Material</span>
-          <span class="chip">NSwag Typed Proxies</span>
-          <span class="chip">SCSS Modules</span>
-        </div>
+            <div class="tech-chips-label">Primary Technology Stack</div>
+            <div class="tech-chips">
+              <span class="chip">Angular 20</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">NGXS Store</span>
+              <span class="chip">RxJS Reactive</span>
+              <span class="chip">Bootstrap 5</span>
+              <span class="chip">Angular Material</span>
+              <span class="chip">NSwag Typed Proxies</span>
+              <span class="chip">SCSS Modules</span>
+            </div>
 
-        <ul class="feature-breakdown">
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Compilation Engine:</strong> Multi-tiered reconciliation engine that resolves dispatches, chemist claims, and doctor orders into verifiable ledgers.</div>
-          </li>
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Hierarchical Requisitions:</strong> Automated state machine managing monetary budgets and multi-stage branch sign-offs.</div>
-          </li>
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>AI Import Hub:</strong> Intelligent document extraction and validation pipeline for stockist inventory files.</div>
-          </li>
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Enterprise RBAC:</strong> JWT Bearer authentication with granular permission guards preventing field-role access to sensitive HQ registries.</div>
-          </li>
-        </ul>
+            <div class="card-flip-footer">
+              <button type="button" class="card-flip-btn" aria-expanded="false">
+                Capabilities & Actions ↻
+              </button>
+            </div>
+          </div>
 
-        <div class="card-actions">
-          <button class="btn-formal" data-tech-modal="web-compilation">
-            Inspect Compilation Engine →
-          </button>
-          <button class="btn-secondary" data-tech-modal="web-requisitions">
-            Requisitions Logic
-          </button>
+          <div class="product-card-face product-card-back">
+            <div class="card-badge-row">
+              <span class="platform-pill">Web Platform • Capabilities</span>
+              <button type="button" class="card-flip-btn card-flip-btn-back" aria-label="Flip back to MediTrack Web overview">
+                ← Overview
+              </button>
+            </div>
+
+            <h3 class="product-back-title">MediTrack Web</h3>
+
+            <ul class="feature-breakdown">
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Compilation Engine:</strong> Multi-tiered reconciliation engine that resolves dispatches, chemist claims, and doctor orders into verifiable ledgers.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Hierarchical Requisitions:</strong> Automated state machine managing monetary budgets and multi-stage branch sign-offs.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>AI Import Hub:</strong> Intelligent document extraction and validation pipeline for stockist inventory files.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Enterprise RBAC:</strong> JWT Bearer authentication with granular permission guards preventing field-role access to sensitive HQ registries.</div>
+              </li>
+            </ul>
+
+            <div class="card-actions">
+              <button class="btn-formal" data-tech-modal="web-compilation">
+                Inspect Compilation Engine →
+              </button>
+              <button class="btn-secondary" data-tech-modal="web-requisitions">
+                Requisitions Logic
+              </button>
+            </div>
+          </div>
         </div>
       </article>
 
       <!-- Product 2: MediTrack Mob -->
       <article class="product-card" data-category="mob">
-        <div class="card-badge-row">
-          <span class="platform-pill">Mobile Native</span>
-          <span class="version-tag">Ionic 8 • Capacitor 7</span>
-        </div>
+        <div class="product-card-inner">
+          <div class="product-card-face product-card-front">
+            <div class="card-badge-row">
+              <span class="platform-pill">Mobile Native</span>
+              <span class="version-tag">Ionic 8 • Capacitor 7</span>
+            </div>
 
-        <div style="margin-bottom: 1rem;">
-          <img src="assets/meditrack-mark.png" alt="MediTrack Mob Brand" style="height: 36px; width: auto; object-fit: contain; filter: grayscale(100%) contrast(120%); opacity: 0.85;" />
-        </div>
+            <div class="product-brand-mark">
+              <img src="assets/meditrack-mark.png" alt="MediTrack Mob Brand" class="product-brand-img" />
+            </div>
 
-        <h2 class="product-title">MediTrack Mob</h2>
-        <div class="product-role-tag">Medical Representative (MR) Operations, Reporting & Schemes</div>
+            <h2 class="product-title">MediTrack Mob</h2>
+            <div class="product-role-tag">Medical Representative (MR) Operations, Reporting & Schemes</div>
 
-        <p class="product-description">
-          A high-velocity mobile companion built for Medical Representatives in the field. Engineered for high responsiveness, 
-          offline calculation resilience, tactile feedback, and instantaneous territory customer lookup.
-        </p>
+            <p class="product-description">
+              A high-velocity mobile companion built for Medical Representatives in the field. Engineered for high responsiveness, 
+              offline calculation resilience, tactile feedback, and instantaneous territory customer lookup.
+            </p>
 
-        <div class="tech-chips-label">Primary Technology Stack</div>
-        <div class="tech-chips">
-          <span class="chip">Ionic 8</span>
-          <span class="chip">Capacitor 7.2</span>
-          <span class="chip">Angular 19/20</span>
-          <span class="chip">ApexCharts</span>
-          <span class="chip">Ng-Rive Micro-motion</span>
-          <span class="chip">Android Native</span>
-          <span class="chip">Capacitor Preferences</span>
-          <span class="chip">Offline Caching</span>
-        </div>
+            <div class="tech-chips-label">Primary Technology Stack</div>
+            <div class="tech-chips">
+              <span class="chip">Ionic 8</span>
+              <span class="chip">Capacitor 7.2</span>
+              <span class="chip">Angular 19/20</span>
+              <span class="chip">ApexCharts</span>
+              <span class="chip">Ng-Rive Micro-motion</span>
+              <span class="chip">Android Native</span>
+              <span class="chip">Capacitor Preferences</span>
+              <span class="chip">Offline Caching</span>
+            </div>
 
-        <ul class="feature-breakdown">
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Field Customer Profiling:</strong> Instant directory of assigned Doctors, Chemists, and Stockists with quick call and navigation triggers.</div>
-          </li>
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Interactive Sales Telemetry:</strong> High-DPI ApexCharts rendering monthly trends, investment ratios, and customer allocations on mobile screens.</div>
-          </li>
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Pharma Scheme Calculator:</strong> 100% offline mathematical engine calculating PTS, PTR, bonus ratios, and chemist ROI during sales calls.</div>
-          </li>
-          <li class="feature-item">
-            <span class="feature-bullet"></span>
-            <div><strong>Capacitor Native Bridge:</strong> Hardware-accelerated transitions, native status bar handling, and secure keystore token storage.</div>
-          </li>
-        </ul>
+            <div class="card-flip-footer">
+              <button type="button" class="card-flip-btn" aria-expanded="false">
+                Capabilities & Actions ↻
+              </button>
+            </div>
+          </div>
 
-        <div class="card-actions">
-          <button class="btn-formal" data-tech-modal="mob-scheme">
-            Inspect Scheme Engine →
-          </button>
-          <button class="btn-secondary" data-tech-modal="mob-capacitor">
-            Capacitor Native Layer
-          </button>
+          <div class="product-card-face product-card-back">
+            <div class="card-badge-row">
+              <span class="platform-pill">Mobile Native • Capabilities</span>
+              <button type="button" class="card-flip-btn card-flip-btn-back" aria-label="Flip back to MediTrack Mob overview">
+                ← Overview
+              </button>
+            </div>
+
+            <h3 class="product-back-title">MediTrack Mob</h3>
+
+            <ul class="feature-breakdown">
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Field Customer Profiling:</strong> Instant directory of assigned Doctors, Chemists, and Stockists with quick call and navigation triggers.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Interactive Sales Telemetry:</strong> High-DPI ApexCharts rendering monthly trends, investment ratios, and customer allocations on mobile screens.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Pharma Scheme Calculator:</strong> 100% offline mathematical engine calculating PTS, PTR, bonus ratios, and chemist ROI during sales calls.</div>
+              </li>
+              <li class="feature-item">
+                <span class="feature-bullet"></span>
+                <div><strong>Capacitor Native Bridge:</strong> Hardware-accelerated transitions, native status bar handling, and secure keystore token storage.</div>
+              </li>
+            </ul>
+
+            <div class="card-actions">
+              <button class="btn-formal" data-tech-modal="mob-scheme">
+                Inspect Scheme Engine →
+              </button>
+              <button class="btn-secondary" data-tech-modal="mob-capacitor">
+                Capacitor Native Layer
+              </button>
+            </div>
+          </div>
         </div>
       </article>
 

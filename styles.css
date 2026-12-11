@@ -496,26 +496,134 @@ button {
 }
 
 .product-card {
+  perspective: 1400px;
+  position: relative;
+}
+
+.product-card-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card-inner {
+    transition: none;
+  }
+}
+
+.product-card-face {
+  grid-area: 1 / 1;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 2.25rem;
   display: flex;
   flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.product-card-front {
+  transform: rotateY(0deg);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.product-card-back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+  visibility: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, visibility 0s linear 0.35s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover .product-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .product-card:hover .product-card-front {
+    pointer-events: none;
+    visibility: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, visibility 0s linear 0.35s;
+  }
+
+  .product-card:hover .product-card-back {
+    pointer-events: auto;
+    visibility: visible;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, visibility 0s linear 0s;
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.product-card.is-flipped .product-card-inner {
+  transform: rotateY(180deg);
+}
+
+.product-card.is-flipped .product-card-front {
+  pointer-events: none;
+  visibility: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, visibility 0s linear 0.35s;
+}
+
+.product-card.is-flipped .product-card-back {
+  pointer-events: auto;
+  visibility: visible;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, visibility 0s linear 0s;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.product-brand-mark {
+  margin-bottom: 1rem;
+}
+
+.product-brand-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(120%);
+  opacity: 0.85;
+  display: block;
+}
+
+.product-back-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.card-flip-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card-flip-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
   transition: var(--transition);
-  position: relative;
 }
 
-.product-card:hover {
-    transform: translateY(-2px);
-    background-color: #1a1a1a;
-    border-color: #333333;
-}
-
-[data-theme = "light"] .product-card:hover{
-     transform: translateY(-2px);
-    background-color: #F8F9FA;
-    border-color: #333333;
+.card-flip-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--bg-tertiary);
 }
 
 .card-badge-row {
@@ -632,6 +740,7 @@ button {
 .card-actions {
   margin-top: auto;
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
