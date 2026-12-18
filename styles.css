@@ -92,15 +92,17 @@ html {
   color: var(--text-primary);
   line-height: 1.6;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 a {
@@ -133,8 +135,10 @@ button {
   margin: 0 auto;
   padding: 1rem 1.5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem 1.5rem;
 }
 
 .brand-wrapper {
@@ -338,7 +342,7 @@ button {
 .hero-title {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  font-size: clamp(1.95rem, 3.6vw, 3.05rem);
+  font-size: clamp(1.65rem, 4.2vw, 3.05rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.12;
@@ -400,7 +404,7 @@ button {
 
 .hero-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 1.5rem;
   padding-top: 2.5rem;
   border-top: 1px solid var(--border-subtle);
@@ -410,6 +414,7 @@ button {
   display: flex;
   align-items: center;
   flex-direction: column;
+  text-align: center;
 }
 
 .metric-value {
@@ -443,6 +448,9 @@ button {
 
 .filter-group {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.25rem;
   background-color: var(--bg-secondary);
   padding: 0.25rem;
   border: 1px solid var(--border-subtle);
@@ -466,9 +474,11 @@ button {
 
 .system-status-indicator {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8rem;
+  line-height: 1.4;
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
@@ -484,15 +494,9 @@ button {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
-}
-
-@media (max-width: 768px) {
-  .products-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .product-card {
@@ -628,8 +632,10 @@ button {
 
 .card-badge-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
@@ -843,9 +849,11 @@ button {
 
 .matrix-table-wrapper {
   overflow-x: auto;
+  max-inline-size: 100%;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background-color: var(--bg-card);
+  container-type: inline-size;
 }
 
 .matrix-table {
@@ -876,6 +884,66 @@ button {
 
 .matrix-table tr:hover td {
   background-color: var(--bg-secondary);
+}
+
+@container (width < 680px) {
+  .matrix-table,
+  .matrix-table tbody,
+  .matrix-table tr,
+  .matrix-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .matrix-table thead {
+    display: none;
+  }
+
+  .matrix-table tbody tr {
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .matrix-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .matrix-table tbody td {
+    padding: 0.45rem 0;
+    border-bottom: none;
+    font-size: 0.85rem;
+  }
+
+  .matrix-table tbody td:first-child {
+    padding: 0 0 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .matrix-table tbody td:nth-child(2)::before,
+  .matrix-table tbody td:nth-child(3)::before,
+  .matrix-table tbody td:nth-child(4)::before {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .matrix-table tbody td:nth-child(2)::before {
+    content: "MediTrack Web (Admin Portal)";
+  }
+
+  .matrix-table tbody td:nth-child(3)::before {
+    content: "MediTrack Mob (MR Field App)";
+  }
+
+  .matrix-table tbody td:nth-child(4)::before {
+    content: "Backend & Infrastructure";
+  }
 }
 
 .tech-cell-title {
@@ -928,7 +996,7 @@ button {
   border-radius: var(--radius-md);
   max-width: 720px;
   width: 100%;
-  max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   padding: 2.5rem;
   box-shadow: var(--shadow-lg);
@@ -1013,25 +1081,31 @@ button {
 /* ==========================================================================
    About Section
    ========================================================================== */
+#about {
+  container: about / inline-size;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 3rem 1.5rem;
+}
 
 .about-inner {
+  max-width: 1240px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(280px, 460px) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
   align-items: center;
-  gap: 3.5rem;
+  gap: 1.5rem 3.5rem;
 }
 
 .about-inner .section-title {
   margin-bottom: 0;
-  padding-top: 0.25rem;
+  padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--accent-ink);
   display: inline-flex;
-  justify-self: center;
+  justify-self: start;
 }
 
 .about-description {
-  display: inline-flex;
-  justify-self: center;
   font-size: 1rem;
   color: var(--text-secondary);
   line-height: 1.75;
@@ -1040,9 +1114,13 @@ button {
 
 @container about (inline-size <= 720px) {
   .about-inner {
-    grid-template-columns: 1cm;
-    gap: 1.25rem;
-    padding: 2rem 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .about-inner .section-title,
+  .about-description {
+    justify-self: start;
   }
 }
 
@@ -1051,7 +1129,6 @@ button {
    ========================================================================== */
 .site-footer {
   margin-top: auto;
-  /* border-top: 1px solid var(--border-subtle); */
   background-color: var(--bg-secondary);
   padding: 1.5rem;
 }
@@ -1063,7 +1140,7 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem 1.5rem;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -1099,4 +1176,158 @@ button {
   border-radius: 50%;
   background-color: var(--text-primary);
   display: inline-block;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile & Tablet Refinements)
+   ========================================================================== */
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
+  .header-container {
+    padding: 0.75rem 1rem;
+  }
+
+  .brand-symbol-img {
+    height: 30px;
+  }
+
+  .brand-org {
+    font-size: 1rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  .header-nav {
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .nav-link {
+    font-size: 0.82rem;
+    padding: 0.25rem 0;
+  }
+
+  .hero-section {
+    padding: 2.75rem 1rem 2.5rem;
+  }
+
+  .hero-main {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-metrics-grid {
+    gap: 1.25rem 1rem;
+    padding-top: 1.75rem;
+  }
+
+  .metric-value {
+    font-size: 1.45rem;
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+  }
+
+  .controls-bar {
+    margin-top: 2rem;
+    padding: 0 1rem;
+  }
+
+  .filter-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-btn {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .system-status-indicator {
+    font-size: 0.72rem;
+  }
+
+  .showcase-container {
+    margin: 1.5rem auto 3.5rem;
+    padding: 0 1rem;
+  }
+
+  .products-grid {
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .product-card-face {
+    padding: 1.4rem 1.15rem;
+  }
+
+  .product-title {
+    font-size: 1.38rem;
+  }
+
+  .card-actions {
+    gap: 0.75rem;
+  }
+
+  .card-actions .btn-formal,
+  .card-actions .btn-secondary {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .matrix-section {
+    margin: 3rem auto;
+    padding: 0 1rem;
+  }
+
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .modal-dialog {
+    padding: 1.5rem 1.15rem;
+    max-height: 92dvh;
+  }
+
+  .modal-heading {
+    font-size: 1.25rem;
+    padding-right: 2.25rem;
+  }
+
+  .modal-spec-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 0.85rem;
+  }
+
+  .code-box {
+    padding: 1rem;
+    font-size: 0.75rem;
+  }
+
+  #about {
+    padding: 2.25rem 1rem;
+  }
+
+  .site-footer {
+    padding: 1.5rem 1rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
 }
